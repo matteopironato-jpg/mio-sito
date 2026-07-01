@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Rossi — Quaderno personale</title>
+<style>
+  :root{
+    --paper: #F1ECDE;
+    --paper-deep: #E8E1CD;
+    --ink: #22301F;
+    --ink-soft: #4A5A45;
+    --mustard: #C99A2E;
+    --rust: #9C4A2C;
+    --teal: #2F6D63;
+    --line: rgba(34,48,31,0.18);
+    --radius: 2px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  html, body{
+    margin:0;
+    padding:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  }
+
+  body{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+    min-height: 100vh;
+    padding: 6vw 4vw;
+  }
+
+  .margin-rule{
+    position: fixed;
+    top:0; bottom:0;
+    left: clamp(40px, 8vw, 96px);
+    width: 2px;
+    background: var(--rust);
+    opacity: 0.55;
+  }
+
+  .sheet{
+    max-width: 720px;
+    margin: 0 auto;
+    padding-left: clamp(24px, 6vw, 56px);
+    opacity: 0;
+    animation: rise 0.7s ease-out forwards;
+  }
+
+  @keyframes rise{
+    from{ opacity: 0; transform: translateY(14px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 10px 0;
+  }
+
+  h1{
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0 0 6px 0;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .role{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    color: var(--teal);
+    margin: 0 0 40px 0;
+    letter-spacing: 0.02em;
+  }
+
+  .divider{
+    border: none;
+    border-top: 1px dashed var(--line);
+    margin: 36px 0;
+  }
+
+  section h2{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin: 0 0 16px 0;
+  }
+
+  .bio-card{
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    position: relative;
+  }
+
+  .bio-card::before{
+    content: "";
+    position: absolute;
+    top: 10px; right: 12px;
+    width: 46px; height: 46px;
+    border: 2px solid var(--mustard);
+    border-radius: 50%;
+    opacity: 0.35;
+    transform: rotate(-8deg);
+  }
+
+  .bio-card p{
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .bio-card p + p{ margin-top: 14px; }
+
+  .stamps{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 16px;
+    padding: 8px 0 4px 0;
+  }
+
+  .stamp{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.88rem;
+    letter-spacing: 0.03em;
+    padding: 9px 16px;
+    border: 2px solid var(--teal);
+    color: var(--teal);
+    border-radius: var(--radius);
+    background: transparent;
+    transform: rotate(var(--r, -2deg));
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    cursor: default;
+  }
+
+  .stamp:nth-child(1){ --r: -3deg; border-color: var(--rust); color: var(--rust); }
+  .stamp:nth-child(2){ --r: 2deg; }
+  .stamp:nth-child(3){ --r: -1.5deg; border-color: var(--mustard); color: var(--mustard); }
+  .stamp:nth-child(4){ --r: 3deg; }
+  .stamp:nth-child(5){ --r: -2.5deg; border-color: var(--rust); color: var(--rust); }
+  .stamp:nth-child(6){ --r: 1.5deg; border-color: var(--mustard); color: var(--mustard); }
+
+  .stamp:hover, .stamp:focus-visible{
+    transform: rotate(0deg) scale(1.05);
+    background: currentColor;
+  }
+
+  .stamp:hover span, .stamp:focus-visible span{ color: var(--paper); }
+  .stamp span{ pointer-events: none; }
+
+  .stamp:focus-visible{
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  footer{
+    margin-top: 56px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 560px){
+    .margin-rule{ left: 22px; }
+    .sheet{ padding-left: 34px; }
+    .stamps{ gap: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="margin-rule" aria-hidden="true"></div>
+
+  <main class="sheet">
+
+    <p class="eyebrow">Quaderno personale — voce 01</p>
+    <h1>Alex Rossi</h1>
+    <p class="role">sviluppatore &amp; curioso seriale</p>
+
+    <section aria-labelledby="bio-heading">
+      <h2 id="bio-heading">Chi sono</h2>
+      <div class="bio-card">
+        <p>Mi chiamo Alex e mi piace costruire cose che funzionano bene e che, magari, strappano anche un sorriso. Passo le giornate tra codice, caffè e piccoli progetti che nascono per curiosità e finiscono per diventare ossessioni.</p>
+        <p>Fuori dallo schermo cerco sempre una scusa per imparare qualcosa di nuovo — che sia una ricetta, un percorso in montagna o un accordo di chitarra in più.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section aria-labelledby="interests-heading">
+      <h2 id="interests-heading">Interessi</h2>
+      <div class="stamps">
+        <div class="stamp" tabindex="0"><span>Fotografia analogica</span></div>
+        <div class="stamp" tabindex="0"><span>Scacchi</span></div>
+        <div class="stamp" tabindex="0"><span>Escursionismo</span></div>
+        <div class="stamp" tabindex="0"><span>Vinili &amp; jazz</span></div>
+        <div class="stamp" tabindex="0"><span>Cucina di casa</span></div>
+        <div class="stamp" tabindex="0"><span>Codice creativo</span></div>
+      </div>
+    </section>
+
+    <footer>
+      pagina scritta a mano, senza fronzoli — ultimo aggiornamento 2026
+    </footer>
+
+  </main>
+
+</body>
+</html>
